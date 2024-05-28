@@ -1,0 +1,15 @@
+import { Button } from 'react-native-paper'
+import { useMenuMaterialScreen } from './menu-material.logic'
+import { S } from './menu-material.styles'
+
+export const MenuMaterialScreen: React.FC = () => {
+  const { goToAddMaterial } = useMenuMaterialScreen()
+
+  return (
+    <S.Container>
+      <Button onPress={goToAddMaterial} mode="contained">
+        Adicionar Material
+      </Button>
+    </S.Container>
+  )
+}
