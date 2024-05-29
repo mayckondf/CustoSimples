@@ -1,0 +1,25 @@
+import { ArrayElement } from '@src/types/utils'
+import { z } from 'zod'
+
+const UNITS = ['un', 'kg', 'lt', 'ml', 'mg'] as const
+
+export const MaterialSchema = z.object({
+  name: z
+    .string({ required_error: 'Este campo é obrigatório' })
+    .min(3, 'Precisa conter ao menos 3 letras'),
+  unit: z
+    .string({ required_error: 'Este campo é obrigatório' })
+    .transform(value => value.toLowerCase() as ArrayElement<typeof UNITS>)
+    .refine(value => UNITS.includes(value), {
+      message: 'Unidade inválida, unidades aceitas são apenas: un, kg, lt, ml, mg',
+    }),
+  quantity: z
+    .number({ required_error: 'Este campo é obrigatório' })
+    .min(0, 'O valor precisa ser maior que 0'),
+  price: z
+    .number({ required_error: 'Este campo é obrigatório' })
+    .min(0, 'O valor precisa ser maior que 0'),
+})
+
+export type MaterialSchemaType = z.input<typeof MaterialSchema>
+export type MaterialSchemaTypeOutput = z.output<typeof MaterialSchema>

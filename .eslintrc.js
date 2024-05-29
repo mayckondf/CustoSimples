@@ -5,6 +5,7 @@ module.exports = {
     {
       files: '**',
       rules: {
+        curly: 'off',
         semi: 'off',
         'react/react-in-jsx-scope': 'off',
       },

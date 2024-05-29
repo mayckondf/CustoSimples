@@ -1,13 +1,30 @@
 import { Button } from 'react-native-paper'
+import { FormProvider } from 'react-hook-form'
+import { TextInput, NumberInput, CurrencyInput } from '@src/components/inputs'
 import { useAddMaterialScreen } from './add-material.logic'
 import { S } from './add-material.styles'
+import type { MaterialSchemaType } from './add-material.utils'
 
 export const AddMaterialScreen: React.FC = () => {
-  const {} = useAddMaterialScreen()
+  const { form, onSubmit } = useAddMaterialScreen()
 
   return (
-    <S.Container>
-      <Button mode="contained">Bum</Button>
-    </S.Container>
+    <FormProvider {...form}>
+      <S.Container>
+        <TextInput<MaterialSchemaType> label="Nome do Material" name="name" />
+        <NumberInput<MaterialSchemaType> label="Quantidade" name="quantity" />
+        <TextInput<MaterialSchemaType>
+          label="Unidade"
+          name="unit"
+          maxLength={2}
+          autoCapitalize="none"
+          autoCorrect={false}
+        />
+        <CurrencyInput<MaterialSchemaType> label="Preço" name="price" />
+        <Button mode="contained" onPress={form.handleSubmit(onSubmit)}>
+          Adicionar Produto
+        </Button>
+      </S.Container>
+    </FormProvider>
   )
 }
