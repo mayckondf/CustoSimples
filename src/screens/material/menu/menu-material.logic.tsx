@@ -9,5 +9,9 @@ export const useMenuMaterialScreen = () => {
     navigate('material-add')
   }
 
-  return { goToAddMaterial }
+  const goToListMaterials = () => {
+    navigate('material-list')
+  }
+
+  return { goToAddMaterial, goToListMaterials }
 }

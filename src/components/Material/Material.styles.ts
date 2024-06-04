@@ -1,0 +1,26 @@
+import { IconButton } from 'react-native-paper'
+import styled from 'styled-components/native'
+
+export const S = {
+  Container: styled.View`
+    border-radius: 8px;
+    border: 1px solid #cecece;
+    padding: 8px;
+  `,
+  HorizontalContent: styled.View`
+    flex-direction: row;
+    align-items: center;
+  `,
+  InfoContainer: styled.View`
+    flex: 1;
+  `,
+  Name: styled.Text`
+    font-weight: 500;
+    padding-bottom: 8px;
+  `,
+  IconButton: styled(IconButton).attrs({
+    size: 20,
+  })`
+    margin: 0;
+  `,
+}

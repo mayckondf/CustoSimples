@@ -15,7 +15,7 @@ export const ThemeProvider: FC = ({ children }) => {
   }
 
   return (
-    <PaperProvider theme={{ roundness: 1 }}>
+    <PaperProvider theme={{ roundness: 4 }}>
       <StyledComponentsThemeProvider theme={theme}>{children}</StyledComponentsThemeProvider>
     </PaperProvider>
   )

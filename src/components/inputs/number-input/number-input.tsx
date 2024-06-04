@@ -20,7 +20,7 @@ export const NumberInput = <T extends FieldValues>({
         const handleChangeText = (text: string) => {
           const numericText = text.replace(/[^0-9]/g, '')
           const numericValue = parseInt(numericText, 10) || 0
-          if (!numericValue) return onChange(undefined)
+          if (!numericValue) return onChange(0)
           onChange((numericValue || 0) / 100)
         }
 

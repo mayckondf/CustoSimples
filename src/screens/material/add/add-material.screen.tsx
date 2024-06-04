@@ -6,7 +6,7 @@ import { S } from './add-material.styles'
 import type { MaterialSchemaType } from './add-material.utils'
 
 export const AddMaterialScreen: React.FC = () => {
-  const { form, onSubmit } = useAddMaterialScreen()
+  const { form, onSubmit, isEditingMaterial } = useAddMaterialScreen()
 
   return (
     <FormProvider {...form}>
@@ -22,7 +22,7 @@ export const AddMaterialScreen: React.FC = () => {
         />
         <CurrencyInput<MaterialSchemaType> label="Preço" name="price" />
         <Button mode="contained" onPress={form.handleSubmit(onSubmit)}>
-          Adicionar Produto
+          {isEditingMaterial ? 'Salvar Material' : 'Adicionar Material'}
         </Button>
       </S.Container>
     </FormProvider>

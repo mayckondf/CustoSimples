@@ -4,6 +4,7 @@ import { HomeScreen } from '../screens/home'
 import { MainRoutes } from './routes.types'
 import { MenuMaterialScreen } from '@screens/material/menu'
 import { AddMaterialScreen } from '@screens/material/add'
+import { ListMaterialScreen } from '@screens/material/list'
 
 const { Navigator, Screen } = createNativeStackNavigator<MainRoutes>()
 
@@ -19,8 +20,13 @@ export const Routes: React.FC = () => {
         />
         <Screen
           name="material-add"
-          options={{ headerTitle: 'Adicionar Material' }}
+          options={{ headerTitle: 'Adicionar' }}
           component={AddMaterialScreen}
+        />
+        <Screen
+          name="material-list"
+          options={{ headerTitle: 'Lista' }}
+          component={ListMaterialScreen}
         />
       </Navigator>
     </NavigationContainer>
