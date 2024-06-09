@@ -9,5 +9,13 @@ export const useHomeScreen = () => {
     navigate('material-menu')
   }
 
-  return { goToMaterialMenu }
+  const goToProductMenu = () => {
+    navigate('product-menu')
+  }
+
+  const goToConfig = () => {
+    navigate('config')
+  }
+
+  return { goToMaterialMenu, goToProductMenu, goToConfig }
 }

@@ -1,0 +1,152 @@
+variavel // uma forma de eu dar nome para valores e trabalhar com nome invez do valor em string
+
+ex: 
+const pi = 3.141618...
+// dessa forma sempre que eu precisa do valor de pi basta digitar o nome da variavel (pi)
+
+======= > tipos de variaveis:
+
+let = pode mudar em algum momento
+const = nao pode mudar
+var = pode mudar em qualquer momento por qualquer coisa // nao usar
+
+====== > tipos de dados:
+
+string = texto = ex "Mariana" //// Nomes, cidades, enderecos, ...
+  texto pode ser "" ou '' ou ``
+number = numero ///
+  int = inteiro  ex 1,2,30,20
+  float = quebrados ex 1.2, 3.4, ...
+boolean = verdadeiro / falso // ex: false /// so armazena essa informação nada mais
+object = conjunto de dados // ex { nome: "Mariana", idade: 30, gravida: true }
+array = list de alguma coisa // ex: [22,12,11,32,44,55] // numeros da megasena 
+  pode ser misto [11,"andre", true] // preferencialmente nao ser misto
+  ex lista de pessoas: [{nome:"andre"},{nome:"mariana"},{nome:"lorenzo"},{nome:"angelo"}]
+undefined = nao definido
+null = vazio
+char = letra
+
+array pode ser um array de objetos, e tambem uma array de array
+objeto pode conter outro objeto dentro ex:
+
+const mari = {
+  nome: "Mariana"
+  idade: 30,
+  cpf: "000.000.000-98",
+  endereço: {
+    rua: "xptopaoisdhjasiod",
+    numero: 230,
+    cep: "88330-000"
+  }
+}
+
+//como acessar um dado especifico dentro de um objeto
+console.log(mari.endereço.rua)
+
+const familiaDaMari = [{nome:"andre"},{nome:"mariana"},{nome:"lorenzo"},{nome:"angelo"}]
+//como acessar um dado especifico dentro de um array nesse caso o lorenzo
+console.log(familiaDaMari[2])
+const lorenzo = familiaDaMari[2]
+
+========= > funções
+
+function somaDeValores(valorA, valorB) {
+  return valorA + valorB
+}
+
+function divideValores(valorA, valorB) {
+  valorA / valorB
+}
+
+function calcularDosagemMedicamento(dadosDaPessoa, mlDoMedicametno, doseMaxima){
+  const peso = dadosDaPessoa.peso
+
+  const dosagemCalculada = (peso * doseMaxima) / mlDoMedicametno
+  console.log(dosagemCalculada)
+}
+
+calcularDosagemMedicamento({ nome: "Fulano", peso: 70 }, 100, 0.5)
+somaDeValores(10,10)
+
+===== > comparativos / expressão
+
+maior = > // exemplo: 10 > 20 // false 
+maior ou igual = >= // exemplo 10 >= 10 // true 
+
+menor = < // exemplo: 10 < 20 // true 
+menor ou igual = <= // exemplo 10 <= 10 // true 
+
+igual = == / === // exemplo: 15 === 15 // true
+                    exemplo: 15 == 14 // false
+
+diferente = != // exemplo: 15 != 10 // true
+
+==== > condicionais 
+
+if (//aqui dentro tem que ser um booleano ou ele vai considerar verdadeiro) {
+  // verdadeiro faço algo
+} else {
+  // falso faço outra coisa
+}
+
+
+let podeDirigir = false;
+if(idade >= 18) {
+  podeDirigir = true
+}
+
+const cometeuUmCrime = true
+if(cometeuUmCrime) {
+  vai preso
+} else {
+  ta solto
+}
+
+======== > laços de repetição.
+
+const preços = [11.50,22,33.10,44,21]
+
+for(let contador = 0; contador < 10; contador = contador + 1 ) {
+  console.log('aqui')
+}
+
+======== > simbolos de matematica
+* multiplicacao
+/ divisao
++ soma
+- subtracao
+
+% mod // resto da divisao
+
+exemplo de contas:
+3 / 2 = 1.5
+3 % 2 = 1 // resto da divisao 
+
+/// ===================  ///
+
+function verificarSePrimo (numero) {
+  if(numero === 1) return false
+  if(numero === 2) {
+    return true
+  } else {
+    if((numero % 2) === 0 || (numero % 3) === 0){
+      return false
+    }
+    return true
+  }
+}
+
+function ehPrimo(numero) {
+    if (numero <= 1) {
+        return false;
+    }
+
+    // Verifica do 2 até a raiz quadrada do número
+    for (let i = 2; i <= Math.sqrt(numero); i++) {
+        if (numero % i === 0) {
+            return false;
+        }
+    }
+
+    return true;
+}

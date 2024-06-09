@@ -2,7 +2,7 @@ import { IconButton } from 'react-native-paper'
 import styled from 'styled-components/native'
 
 export const S = {
-  Container: styled.View`
+  Container: styled.TouchableOpacity`
     border-radius: 8px;
     border: 1px solid #cecece;
     padding: 8px;

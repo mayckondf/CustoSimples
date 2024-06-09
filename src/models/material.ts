@@ -1,16 +1,16 @@
 import Realm, { BSON, Results } from 'realm'
 
-import { MaterialSchemaTypeOutput } from '@screens/material/add/add-material.utils'
+import { MaterialCreationSchemaTypeOutput } from '@screens/material/add/add-material.utils'
 import { realmInstanceRef } from '@src/database'
 
-export class Material extends Realm.Object<MaterialSchemaTypeOutput> {
+export class Material extends Realm.Object<MaterialCreationSchemaTypeOutput> {
   _id!: BSON.ObjectId
   name!: string
   price!: number
   quantity!: number
-  unit!: MaterialSchemaTypeOutput['unit']
+  unit!: MaterialCreationSchemaTypeOutput['unit']
 
-  static async create(materialProps: MaterialSchemaTypeOutput) {
+  static async create(materialProps: MaterialCreationSchemaTypeOutput) {
     return new Promise((resolve, reject) => {
       try {
         const realm = realmInstanceRef.current
@@ -47,13 +47,13 @@ export class Material extends Realm.Object<MaterialSchemaTypeOutput> {
     })
   }
 
-  async update(materialProps: Partial<MaterialSchemaTypeOutput>) {
+  async update(materialProps: Partial<MaterialCreationSchemaTypeOutput>) {
     const realm = realmInstanceRef.current
     realm.write(() => {
       const material = realm.objectForPrimaryKey('Material', new BSON.ObjectId(this._id.toString()))
       if (material) {
         Object.keys(materialProps).forEach(key => {
-          material[key] = materialProps[key as keyof MaterialSchemaTypeOutput]
+          material[key] = materialProps[key as keyof MaterialCreationSchemaTypeOutput]
         })
       }
     })

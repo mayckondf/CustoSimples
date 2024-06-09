@@ -1,4 +1,5 @@
 import { Material } from '@src/models/material'
+import { MaterialQuantity, Product } from '@src/models/products'
 import { MutableRefObject, createRef } from 'react'
 import { App, Credentials, Realm } from 'realm'
 
@@ -10,7 +11,7 @@ export async function initializeRealm() {
   const user = await app.logIn(credentials)
 
   const realm = new Realm({
-    schema: [Material],
+    schema: [Material, Product, MaterialQuantity],
     sync: {
       user,
       flexible: true,
@@ -20,6 +21,7 @@ export async function initializeRealm() {
 
   await realm.subscriptions.update(subs => {
     subs.add(realm.objects(Material))
+    subs.add(realm.objects(Product))
   })
 
   realmInstanceRef.current = realm

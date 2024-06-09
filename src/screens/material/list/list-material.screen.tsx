@@ -8,13 +8,22 @@ import { useListScreen } from './list-material.logic'
 import { S } from './list-material.styles'
 
 export const ListMaterialScreen: React.FC = () => {
-  const { materials, searchTerm, setSearchTerm, onPressEditMaterial, onPressDeleteMaterial } =
-    useListScreen()
+  const {
+    materials,
+    searchTerm,
+    isSelecting,
+    setSearchTerm,
+    onSelectMaterial,
+    onPressEditMaterial,
+    onPressDeleteMaterial,
+  } = useListScreen()
 
   const renderMaterial: ListRenderItem<Material> = ({ item }) => {
     return (
       <MaterialCard
+        selection={isSelecting}
         material={item}
+        onSelect={onSelectMaterial}
         onPressEdit={onPressEditMaterial}
         onPressDelete={onPressDeleteMaterial}
       />
@@ -26,7 +35,7 @@ export const ListMaterialScreen: React.FC = () => {
       <TextInput
         onChangeText={setSearchTerm}
         value={searchTerm}
-        label="Pesquise por nome do produto"
+        label="Pesquise por nome do material"
       />
       <S.FlatList data={materials} renderItem={renderMaterial} />
     </S.Container>
