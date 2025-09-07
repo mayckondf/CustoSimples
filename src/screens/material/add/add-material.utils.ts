@@ -22,6 +22,7 @@ export const MaterialSchema = z.object({
   price: z
     .number({ required_error: 'Este campo é obrigatório' })
     .min(0, 'O valor precisa ser maior que 0'),
+  imageBase64: z.string().optional().nullable(),
 })
 
 export const MaterialCreationSchema = MaterialSchema.omit({ _id: true })

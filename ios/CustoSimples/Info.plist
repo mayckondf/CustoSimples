@@ -6,6 +6,12 @@
 	<string>pt-BR</string>
 	<key>CFBundleDisplayName</key>
 	<string>Custo Simples</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Camera</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Galeria</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Microfone</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

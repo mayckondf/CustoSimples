@@ -30,4 +30,13 @@ export const S = {
   })`
     margin: 0;
   `,
+  Image: styled.Image`
+    width: 280px;
+    height: 280px;
+    border-radius: 4px;
+    margin-right: 8px;
+    align-self: center;
+    margin: 12px 16px 20px 16px;
+    border-radius: 16px;
+  `,
 }

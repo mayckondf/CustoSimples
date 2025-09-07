@@ -18,7 +18,15 @@ export const ProductCard: React.FC<ProductProps> = ({
   const price = useMemo(() => {
     const { deliveryRate, laborRate } = getConfigStore()
     const cost = product.materialQuantities.reduce((acc, productQtd) => {
-      return acc + getMaterialCost(productQtd.material, productQtd.quantity, product.weight)
+      return (
+        acc +
+        getMaterialCost(
+          productQtd.material,
+          productQtd.quantity,
+          product.weight,
+          product.typeOfWeight
+        )
+      )
     }, 0)
 
     const deliveryCost = getPercentage(deliveryRate, cost)
@@ -36,6 +44,7 @@ export const ProductCard: React.FC<ProductProps> = ({
 
   return (
     <S.Container disabled={!selection} onPress={() => onSelect(product)}>
+      {!!product.imageBase64 && <S.Image source={{ uri: product.imageBase64 }} />}
       <S.HorizontalContent>
         <S.InfoContainer>
           <S.Name>{product.name}</S.Name>

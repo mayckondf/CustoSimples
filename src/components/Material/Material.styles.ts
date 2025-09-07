@@ -15,12 +15,19 @@ export const S = {
     flex: 1;
   `,
   Name: styled.Text`
-    font-weight: 500;
+    font-size: 16px;
+    font-weight: 700;
     padding-bottom: 8px;
   `,
   IconButton: styled(IconButton).attrs({
     size: 20,
   })`
     margin: 0;
+  `,
+  Image: styled.Image`
+    width: 120px;
+    height: 120px;
+    border-radius: 4px;
+    margin-right: 8px;
   `,
 }

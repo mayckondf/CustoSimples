@@ -10,6 +10,7 @@ export const S = {
     background-color: #fff;
   `,
   FlatList: styled(FlatList<Product>).attrs({
-    contentContainerStyle: { gap: 8 },
+    contentContainerStyle: { gap: 8, paddingBottom: 24 },
+    showsVerticalScrollIndicator: false,
   })``,
 }

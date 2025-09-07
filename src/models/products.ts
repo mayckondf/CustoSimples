@@ -8,6 +8,8 @@ export class Product extends Realm.Object<ProductSchemaTypeOutput> {
   _id!: BSON.ObjectId
   name!: string
   weight!: number
+  imageBase64?: string
+  typeOfWeight?: string
   materialQuantities!: Realm.List<MaterialQuantity>
 
   static async create(materialProps: ProductSchemaTypeOutput) {
@@ -79,7 +81,9 @@ export class Product extends Realm.Object<ProductSchemaTypeOutput> {
       _id: 'objectId',
       name: 'string',
       weight: 'double',
+      typeOfWeight: 'string?',
       materialQuantities: 'MaterialQuantity[]',
+      imageBase64: 'string?',
     },
   }
 }

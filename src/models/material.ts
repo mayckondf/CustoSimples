@@ -7,6 +7,7 @@ export class Material extends Realm.Object<MaterialCreationSchemaTypeOutput> {
   _id!: BSON.ObjectId
   name!: string
   price!: number
+  imageBase64?: string
   quantity!: number
   unit!: MaterialCreationSchemaTypeOutput['unit']
 
@@ -81,6 +82,7 @@ export class Material extends Realm.Object<MaterialCreationSchemaTypeOutput> {
       quantity: 'double',
       price: 'double',
       unit: 'string',
+      imageBase64: 'string?',
     },
   }
 }

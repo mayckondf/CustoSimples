@@ -15,6 +15,8 @@ export const ProductSchema = z.object({
       material: z.instanceof(Material),
     })
   ),
+  imageBase64: z.string().optional(),
+  typeOfWeight: z.enum(['wax', 'water']).default('wax').optional(),
 })
 
 export type ProductSchemaType = z.input<typeof ProductSchema>

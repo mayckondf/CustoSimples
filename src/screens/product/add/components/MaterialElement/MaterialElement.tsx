@@ -16,6 +16,9 @@ export const MaterialElement: React.FC<MaterialElementProps> = ({
   const weight = useWatch({ control, name: 'weight' })
   const quantity = useWatch({ control, name: `${name}.quantity` })
   const price = useWatch({ control, name: `${name}.price` })
+  const typeOfWeight = useWatch({ control, name: 'typeOfWeight' })
+
+  const volume = typeOfWeight === 'water' ? 0.855 : 1
 
   const handleOnPressMinus = () => {
     setValue(`${name}.quantity`, (quantity || 1) - 1)
@@ -32,19 +35,21 @@ export const MaterialElement: React.FC<MaterialElementProps> = ({
         newPrice = (material.price / material.quantity) * quantity
         break
       case 'g':
-        newPrice = ((material.price / material.quantity) * (weight * quantity)) / 100
+        newPrice = ((material.price / material.quantity) * (weight * volume * quantity)) / 100
         break
       case 'kg':
-        newPrice = ((material.price / material.quantity) * (weight * quantity)) / 100 / 1000
+        newPrice =
+          ((material.price / material.quantity) * (weight * volume * quantity)) / 100 / 1000
         break
     }
 
     setValue(`${name}.price`, newPrice)
-  }, [material.price, material.quantity, material.unit, name, quantity, setValue, weight])
+  }, [material.price, material.quantity, material.unit, name, quantity, setValue, weight, volume])
 
   return (
     <S.Container>
       <S.HorizontalContainer>
+        <S.Image source={{ uri: material.imageBase64 }} />
         <S.Flex>
           <Text>{material.name}</Text>
           {material.unit === 'un' && (
@@ -57,13 +62,13 @@ export const MaterialElement: React.FC<MaterialElementProps> = ({
           {material.unit === 'g' && (
             <S.ActionContainer>
               <NumberInput name={`${name}.quantity`} right={<TextInput.Affix text="%" />} />
-              <Text>{`${((weight * quantity) / 100).toFixed(2)}${material.unit}`}</Text>
+              <Text>{`${((weight * volume * quantity) / 100).toFixed(2)}${material.unit}`}</Text>
             </S.ActionContainer>
           )}
           {material.unit === 'kg' && (
             <S.ActionContainer>
               <NumberInput name={`${name}.quantity`} right={<TextInput.Affix text="%" />} />
-              <Text>{`${((weight * quantity) / 100).toFixed(2)}g`}</Text>
+              <Text>{`${((weight * volume * quantity) / 100).toFixed(2)}g`}</Text>
             </S.ActionContainer>
           )}
           <Text>{formatMoney(price)}</Text>

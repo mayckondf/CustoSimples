@@ -24,4 +24,10 @@ export const S = {
   Flex: styled.View`
     flex: 1;
   `,
+  Image: styled.Image`
+    width: 80px;
+    height: 80px;
+    border-radius: 4px;
+    margin-right: 8px;
+  `,
 }
